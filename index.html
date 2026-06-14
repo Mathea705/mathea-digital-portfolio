@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Mathea Ye Silin — Game Designer & Programmer based in Singapore."/>
+<title>Mathea Ye Silin</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange:     #E8560A;
+    --orange-dim: #B84208;
+    --orange-glow:#FF7A3C;
+    --white:      #F5F0EB;
+    --off:        #D4C9BE;
+    --muted:      #9A8F86;
+    --bg:         #0E0C0A;
+    --bg2:        #161210;
+    --bg3:        #1E1A17;
+    --border:     #2A2420;
+    --card:       #181410;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(14,12,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 80px 60px;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(232,86,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    border: 1px solid var(--orange);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-name span { color: var(--orange); }
+  .hero-chinese {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+  .hero-bio {
+    font-size: 1.05rem;
+    color: var(--off);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-bio strong { color: var(--orange); font-weight: 600; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 13px 28px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--orange-glow); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-block;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 13px 28px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+  /* hero right — stat grid */
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    position: relative; z-index: 1;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--orange); }
+  .stat-card:first-child { grid-column: span 2; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .stat-desc { font-size: 0.9rem; color: var(--off); margin-top: 8px; font-weight: 300; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 80px; }
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+  .section-title span { color: var(--orange); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--off);
+    font-size: 1rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--orange); font-weight: 600; }
+  .about-details { display: flex; flex-direction: column; gap: 24px; }
+  .detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: border-color 0.2s;
+  }
+  .detail-row:hover { border-color: var(--orange); }
+  .detail-icon {
+    width: 36px; height: 36px;
+    background: rgba(232,86,10,0.15);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .detail-content { flex: 1; }
+  .detail-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 4px; }
+  .detail-value { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-group:hover { border-color: var(--orange); transform: translateY(-4px); }
+  .skill-group-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    background: var(--bg3);
+    color: var(--off);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .project-card:hover { border-color: var(--orange); transform: translateY(-6px); }
+  .project-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .project-thumb-label {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--orange);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+  .project-meta {
+    font-size: 0.75rem;
+    color: var(--orange);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .project-tag {
+    background: rgba(232,86,10,0.1);
+    color: var(--orange-glow);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(232,86,10,0.2);
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--orange);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: gap 0.2s;
+    margin-top: auto;
+  }
+  .project-link:hover { gap: 10px; }
+  .project-link::after { content: '→'; }
+
+  /* featured project (spans 2 cols) */
+  .project-card.featured { grid-column: span 2; }
+  .project-card.featured .project-thumb { aspect-ratio: 21/9; font-size: 3.5rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .exp-list::before {
+    content: '';
+    position: absolute;
+    left: 16px; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    padding-bottom: 48px;
+  }
+  .exp-dot {
+    width: 32px; height: 32px;
+    background: var(--bg3);
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .exp-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    transition: border-color 0.2s;
+  }
+  .exp-content:hover { border-color: var(--orange); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+  .exp-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .exp-date {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 3px 10px;
+    background: var(--bg3);
+    border-radius: 2px;
+    border: 1px solid var(--border);
+  }
+  .exp-company { font-size: 0.88rem; color: var(--orange); font-weight: 600; margin-bottom: 12px; }
+  .exp-points { list-style: none; padding: 0; }
+  .exp-points li {
+    font-size: 0.88rem;
+    color: var(--off);
+    line-height: 1.65;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+    font-weight: 300;
+  }
+  .exp-points li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--orange);
+    font-size: 0.7rem;
+    top: 4px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg2);
+    text-align: center;
+  }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner .section-title { margin-bottom: 16px; }
+  .contact-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 40px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 28px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  footer span { color: var(--orange); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-right { display: none; }
+    section { padding: 72px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Mathea.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Game Designer &amp; Programmer · Singapore</div>
+    <h1 class="hero-name">Hi, I'm<br/><span>Mathea.</span></h1>
+    <p class="hero-chinese">叶思霖</p>
+    <p class="hero-bio">
+      I build <strong>games that feel good to play</strong>, from designing tight gameplay loops to writing the systems that power them, from a proud graduate of Game Development &amp; Technology at <strong>Nanyang Polytechnic</strong>.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#projects">See My Work</a>
+      <a class="btn-ghost" href="#contact">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Games Shipped</div>
+      <div class="stat-desc">From arcade shooters to puzzle platformers, all playable in browser</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3.49</div>
+      <div class="stat-label">GPA at NYP</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Paid Commissions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Years Making Games</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-eyebrow">About Me</p>
+  <h2 class="section-title">Designer. Programmer.<br/><span>All-rounder.</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a game developer who cares equally about how a game <strong>looks</strong> and how it <strong>works</strong>. I've shipped browser games built in Unity, scripted AI systems in Luau, and designed 3D assets in Blender, often on the same project.</p>
+      <p>I studied at <strong>Nanyang Polytechnic</strong> under the Diploma in Game Development &amp; Technology, where I learned to design engaging onboarding experiences, build scalable game systems, and ship polished products under real deadlines.</p>
+      <p>Outside of school I've taken on <strong>freelance commissions</strong> through the Roblox development community, taught <strong>kids aged 7-12</strong> to code through Code in the Community, and co-developed Innerlink, a puzzle game built entirely from scratch with a collaborator.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <div class="detail-icon"><img src="images/education.png" width="20" height="20"/></div>
+        <div class="detail-content">
+          <div class="detail-label">Education</div>
+          <div class="detail-value">Diploma in Game Development &amp; Technology · Nanyang Polytechnic · 2024-2027</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon"><img src="images/location.png" width="30" height="20"/></div>
+        <div class="detail-content">
+          <div class="detail-label">Based In</div>
+          <div class="detail-value">Singapore</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon"><img src="images/gamepad.png" width="30" height="30"/></div>
+        <div class="detail-content">
+          <div class="detail-label">Primary Engine</div>
+          <div class="detail-value">Unity (C#) · Roblox Studio (Luau)</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon"><img src="images/mail.png" width="30" height="30"/></div>
+        <div class="detail-content">
+          <div class="detail-label">Email</div>
+          <div class="detail-value">matheayesilin@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow">What I Work With</p>
+  <h2 class="section-title">Skills &amp; <span>Tools</span></h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Luau</span>
+        <span class="skill-tag">Scratch</span>
+        <span class="skill-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Engines & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Unity</span>
+        <span class="skill-tag">Roblox Studio</span>
+        <span class="skill-tag">Blender</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Tinkercad</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Design & Media</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Adobe Premiere Pro</span>
+        <span class="skill-tag">Adobe Audition</span>
+        <span class="skill-tag">UI/UX Design</span>
+        <span class="skill-tag">3D Modelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow">Selected Work</p>
+  <h2 class="section-title">My <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <!-- UMG:R — featured -->
+    <div class="project-card featured">
+      <div class="project-thumb">
+        <img src="images/umgr.png" style="width:100%; height:100%; object-fit:cover;"/>
+        <span class="project-thumb-label">3D Shooter</span>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">Unity · HTML5 · Released</div>
+        <div class="project-title">UMG:R</div>
+        <div class="project-desc">A first-person team shooter pitting the red team (UMG) against the blue team (RIS). A focused showcase of core FPS mechanics, shooting, reloading, and aiming down sights, built entirely in Unity.</div>
+        <div class="project-tags">
+          <span class="project-tag">Unity</span>
+          <span class="project-tag">C#</span>
+          <span class="project-tag">FPS</span>
+          <span class="project-tag">3D</span>
+        </div>
+        <a class="project-link" href="https://oruzone.itch.io/umgr" target="_blank">Play on itch.io</a>
+      </div>
+    </div>
+
+    <!-- TICKSPIDERS -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <img src="images/tickspiders.png" style="width:100%; height:100%; object-fit:cover;"/>
+        <span class="project-thumb-label">Tech Demo</span>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">Unity · 3D · AI Systems</div>
+        <div class="project-title">TICKSPIDERS!</div>
+        <div class="project-desc">A technical showcase of inverse kinematics, steering behaviours, and ragdoll physics. Players deploy spider bombs that autonomously track targets using steering AI and detonate on proximity contact.</div>
+        <div class="project-tags">
+          <span class="project-tag">Unity</span>
+          <span class="project-tag">C#</span>
+          <span class="project-tag">Inverse Kinematics</span>
+          <span class="project-tag">AI Steering</span>
+          <span class="project-tag">Ragdoll</span>
+          <span class="project-tag">Cloth Physics</span>
+        </div>
+        <a class="project-link" href="https://oruzone.itch.io/tickspiders" target="_blank">Play on itch.io</a>
+      </div>
+    </div>
+
+    <!-- ASTROMINER -->
+    <div class="project-card">
+      <div class="project-thumb">
+         <img src="images/astrominer.png" style="width:100%; height:100%; object-fit:cover;"/>
+        <span class="project-thumb-label">Top-Down</span>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">Unity · Arcade · Physics</div>
+        <div class="project-title">AstroMiner!</div>
+        <div class="project-desc">Earth has been destroyed. You control humanity's last spaceship, tasked with collecting 100 crystals to colonise Mars. A top-down space shooter showcasing Unity physics, asteroid fields, and resource collection mechanics.</div>
+        <div class="project-tags">
+          <span class="project-tag">Unity</span>
+          <span class="project-tag">C#</span>
+          <span class="project-tag">Physics</span>
+          <span class="project-tag">Top-Down</span>
+          <span class="project-tag">Arcade</span>
+        </div>
+        <a class="project-link" href="https://oruzone.itch.io/astrominer" target="_blank">Play on itch.io</a>
+      </div>
+    </div>
+
+    <!-- GRAVE/DIGGER -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <img src="images/gravedigger.png" style="width:100%; height:100%; object-fit:cover;"/>
+        <span class="project-thumb-label">Platformer</span>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">Unity · Platformer · Prototype</div>
+        <div class="project-title">Grave/Digger</div>
+        <div class="project-desc">A post-apocalyptic platformer where the surface has been bombed into ruin. As a Royal Nation soldier, players dig through underground tiles to escape upward while eliminating Golden Empire enemies. Features a unique tile-digging mechanic as its core movement system.</div>
+        <div class="project-tags">
+          <span class="project-tag">Unity</span>
+          <span class="project-tag">C#</span>
+          <span class="project-tag">Platformer</span>
+          <span class="project-tag">Procedural Tiles</span>
+          <span class="project-tag">World-Building</span>
+        </div>
+        <a class="project-link" href="https://oruzone.itch.io/gravedigger" target="_blank">Play on itch.io</a>
+      </div>
+    </div>
+
+    <!-- DRIFT RACER -->
+    <div class="project-card">
+      <div class="project-thumb">
+         <img src="images/drift-racer-apocalypse.png" style="width:100%; height:100%; object-fit:cover;"/>
+        <span class="project-thumb-label">Racing</span>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">Unity · School Assignment</div>
+        <div class="project-title">Drift Racer: Apocalypse!</div>
+        <div class="project-desc">An endless runner where the player controls a military truck through an apocalyptic landscape, surviving as long as possible before the vehicle is destroyed. Built as a 2D Game Engine assignment showcasing Unity physics and vehicle handling.</div>
+        <div class="project-tags">
+          <span class="project-tag">Unity</span>
+          <span class="project-tag">C#</span>
+          <span class="project-tag">Endless Runner</span>
+          <span class="project-tag">Vehicle Physics</span>
+          <span class="project-tag">2D</span>
+        </div>
+        <a class="project-link" href="https://oruzone.itch.io/drift-racer-apocalypse" target="_blank">Play on itch.io</a>
+      </div>
+    </div>
+
+        <!-- INNERLINK -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <img src="images/innerlink.png" style="width:100%; height:100%; object-fit:cover;"/>
+        <span class="project-thumb-label">Puzzle</span>
+      </div>
+      <div class="project-body">
+        <div class="project-meta">Roblox Studio · Luau · Collaborative</div>
+        <div class="project-title">Innerlink</div>
+        <div class="project-desc">A polished puzzle game built on Roblox Studio. I handled all gameplay programming in Luau while collaborating closely with a 3D modeller who produced all custom assets. The result was a complete, refined experience delivered through strong teamwork.</div>
+        <div class="project-tags">
+          <span class="project-tag">Roblox Studio</span>
+          <span class="project-tag">Luau</span>
+          <span class="project-tag">Puzzle</span>
+          <span class="project-tag">3D Assets</span>
+          <span class="project-tag">Teamwork</span>
+        </div>
+        <a class="project-link" href="https://www.roblox.com/games/136388463735966/Innerlink" target="_blank">Play on Roblox</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-eyebrow">Work History</p>
+  <h2 class="section-title">Where I've <span>Worked</span></h2>
+  <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-dot">1</div>
+          <div class="exp-content">
+            <div class="exp-header">
+              <div class="exp-title">AR/VR Developer</div>
+              <div class="exp-date">February 2026 – May 2026</div>
+            </div>
+            <div class="exp-company">Chihlee University of Technology × Nanyang Polytechnic · Taipei, Taiwan</div>
+            <ul class="exp-points">
+              <li>Travelled to Taiwan as part of a collaborative overseas programme between Nanyang Polytechnic and Chihlee University of Technology.</li>
+              <li>Developed an AR/VR experience aimed at reviving and spreading awareness of fire fishing, a centuries-old Taiwanese cultural practice that is dying out due to the decline of traditional fishing methods.</li>
+              <li>Designed immersive interactive scenes that place users in the perspective of a fire fisherman, communicating the cultural significance of the practice through first-person experiential design.</li>
+              <li>Collaborated with a team of artists across both institutions to balance cultural authenticity with engaging, accessible interaction design.</li>
+            </ul>
+        </div>
+      </div>
+
+    <div class="exp-item">
+      <div class="exp-dot">2</div>
+      <div class="exp-content">
+        <div class="exp-header">
+          <div class="exp-title">Freelance Game Programmer</div>
+          <div class="exp-date">2025</div>
+        </div>
+        <div class="exp-company">Self-Employed · Roblox Dev Community (Discord)</div>
+        <ul class="exp-points">
+          <li>Completed 6+ paid commissions for independent Roblox developers, specialising in Luau AI systems and gameplay scripting.</li>
+          <li>Engineered a custom boss AI system including state machine logic for patrol, aggro, attack, and retreat behaviours for an action RPG client.</li>
+          <li>Managed client communication, iterative delivery, and feedback cycles across all projects.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot">3</div>
+      <div class="exp-content">
+        <div class="exp-header">
+          <div class="exp-title">Volunteer Scratch Coding Instructor</div>
+          <div class="exp-date">2025</div>
+        </div>
+        <div class="exp-company">Code in the Community · Google.org &amp; Tinkertanker · Singapore</div>
+        <ul class="exp-points">
+          <li>Taught Scratch programming to children aged 7-12 from lower-income households.</li>
+          <li>Adapted lesson pacing and teaching style to varying skill levels to ensure every student could participate meaningfully.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Let's <span>Work Together</span></h2>
+    <p class="contact-sub">Whether it's a game project, a teaching opportunity, or just a chat about game design, my inbox is always open.</p>
+    <div class="contact-links">
+      <a class="btn-primary" href="mailto:matheayesilin@gmail.com">matheayesilin@gmail.com</a>
+      <a class="btn-ghost" href="https://www.linkedin.com/in/mathea-ye-silin-56b243333/" target="_blank">LinkedIn</a>
+      <a class="btn-ghost" href="https://oruzone.itch.io/" target="_blank">itch.io</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; Built by <span>Mathea Ye Silin</span> · © 2026</p>
+  <p>Singapore · Game Designer &amp; Programmer</p>
+</footer>
+
+</body>
+</html>
